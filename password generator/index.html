@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All-in-One Cyber Security Utility Tool Suite</title>
+    
+    <!-- DYNAMIC BROWSER TAB FAVICON ICON -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://w3.org viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+    
+    <meta name="description" content="Free browser-based security utilities. Generate strong credentials, analyze code vulnerability, and encrypt secure private text messages safely.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>CyberSafe Utility Suite</h1>
+            <p>Advanced client-side encryption, code audit tools, and key generation.</p>
+        </header>
+
+        <!-- TOP AD BLOCK -->
+        <div class="ad-slot">
+            Advertisement Space — Revenue Stream 1
+        </div>
+
+        <!-- MAIN APPLICATION TABS -->
+        <div class="main-nav">
+            <button class="nav-tab active" id="tabBtnGen">Key Generator</button>
+            <button class="nav-tab" id="tabBtnAudit">Vulnerability Checker</button>
+            <button class="nav-tab" id="tabBtnCrypto">Text Encrypter</button>
+            <button class="nav-tab" id="tabBtnDonate" style="color: #f59e0b;">✨ Support Vault</button>
+        </div>
+
+        <main class="card">
+            
+            <!-- SECTION 1: PASSWORD GENERATOR -->
+            <section id="sectionGen" class="app-section active">
+                <div class="output-container">
+                    <div class="password-display" id="passwordOutput">••••••••••••••••</div>
+                    <button class="copy-btn" id="copyBtn" title="Copy to Clipboard">
+                        <svg xmlns="http://w3.org" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                    </button>
+                </div>
+
+                <div class="strength-meter">
+                    <div class="strength-bar" id="strengthBar"></div>
+                    <span class="strength-text" id="strengthText">Strength: Weak</span>
+                </div>
+
+                <div class="tab-container">
+                    <button class="tab-btn active" id="modeRandom">Random Chars</button>
+                    <button class="tab-btn" id="modePhrase">Passphrase</button>
+                </div>
+
+                <div class="setting-group">
+                    <div class="label-container">
+                        <label for="lengthSlider" id="lengthLabel">Password Length</label>
+                        <span class="length-val" id="lengthVal">16</span>
+                    </div>
+                    <input type="range" id="lengthSlider" min="6" max="32" value="16">
+                </div>
+
+                <div id="randomOptions">
+                    <div class="checkbox-grid">
+                        <label class="checkbox-container"><input type="checkbox" id="includeUppercase" checked> Uppercase (A-Z)</label>
+                        <label class="checkbox-container"><input type="checkbox" id="includeLowercase" checked> Lowercase (a-z)</label>
+                        <label class="checkbox-container"><input type="checkbox" id="includeNumbers" checked> Numbers (0-9)</label>
+                        <label class="checkbox-container"><input type="checkbox" id="includeSymbols" checked> Symbols (!@#$)</label>
+                    </div>
+                </div>
+
+                <button class="generate-btn" id="generateBtn">Generate Security Key</button>
+            </section>
+
+            <!-- SECTION 2: VULNERABILITY CHECKER -->
+            <section id="sectionAudit" class="app-section">
+                <h2>Vulnerability & Crack-Time Auditor</h2>
+                <p class="section-desc">Test your current password against supercomputer brute force algorithms to find structural gaps.</p>
+                
+                <div class="input-group">
+                    <input type="text" id="auditInput" placeholder="Type or paste a password to analyze...">
+                </div>
+
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <span class="metric-title">Est. Crack Time</span>
+                        <span class="metric-value" id="metricTime">0 Seconds</span>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-title">Entropy Rating</span>
+                        <span class="metric-value" id="metricEntropy">0 bits</span>
+                    </div>
+                </div>
+
+                <div class="audit-feedback">
+                    <h3>Security Adjustments Required:</h3>
+                    <ul id="auditWarnings" class="warning-list">
+                        <li>Enter a password to initiate vulnerability diagnostics.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- SECTION 3: TEXT ENCRYPTER/DECRYPTER -->
+            <section id="sectionCrypto" class="app-section">
+                <h2>Message Privacy Vault</h2>
+                <p class="section-desc">Encrypt private letters or texts securely before sending them across unsecured chat networks.</p>
+
+                <div class="input-group">
+                    <label>Your Message</label>
+                    <textarea id="cryptoText" rows="3" placeholder="Type the confidential statement here..."></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Custom Secret Encryption Key</label>
+                    <input type="password" id="cryptoKey" placeholder="e.g. MySecretToken123">
+                </div>
+
+                <div class="crypto-actions">
+                    <button class="crypt-btn encrypt" id="btnEncrypt">Encrypt Text</button>
+                    <button class="crypt-btn decrypt" id="btnDecrypt">Decrypt Text</button>
+                </div>
+
+                <div class="input-group" style="margin-top: 1.5rem;">
+                    <label>Result Clipboard Output</label>
+                    <textarea id="cryptoResult" rows="3" readonly placeholder="Output yields here..."></textarea>
+                </div>
+            </section>
+
+            <!-- SECTION 4: DIRECT BANK TRANSFER VAULT -->
+            <section id="sectionDonate" class="app-section">
+                <h2>Support Free Security Utilities</h2>
+                <p class="section-desc">We run zero backend servers to keep your personal data 100% private. Help keep us online!</p>
+
+                <div class="donation-widget">
+                    <label for="donateAmount">Choose Tip Contribution ($ USD)</label>
+                    <div class="donation-slider-container">
+                        <input type="range" id="donateAmount" min="2" max="50" value="5">
+                        <div class="donation-display-val">$<span id="donateVal">5</span></div>
+                    </div>
+
+                    <div class="reward-badge-box">
+                        <span class="reward-title">Your Unlocked Supporter Rank:</span>
+                        <div class="reward-rank" id="rewardRank">🛡️ Cyber Guardian</div>
+                    </div>
+
+                    <div class="crypto-pay-box">
+                        <p>Transfer your tip directly to our secure developer bank account:</p>
+                        
+                        <div class="address-row" style="flex-direction: column; align-items: flex-start; padding: 0.85rem; gap: 0.25rem;">
+                            <span class="crypto-tag" style="background-color: #f59e0b; color: #0f172a; margin-bottom: 0.25rem;">BANK NAME</span>
+                            <div style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">UNION BANK</div>
+                        </div>
+
+                        <div class="address-row" style="flex-direction: column; align-items: flex-start; padding: 0.85rem; gap: 0.25rem;">
+                            <span class="crypto-tag" style="background-color: #f59e0b; color: #0f172a; margin-bottom: 0.25rem;">ACCOUNT NAME</span>
+                            <div style="font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem;">ADUKE ADEJO.O</div>
+                        </div>
+
+                        <div class="address-row">
+                            <span class="crypto-tag">ACCOUNT NO</span>
+                            <input type="text" id="bankAccNo" readonly value="0071730843">
+                            <button class="copy-address-btn" id="copyBankBtn" onclick="copyBankDetails('bankAccNo', this)">Copy</button>
+                        </div>
+
+                        <span style="font-size: 0.75rem; color: var(--text-muted); display: block; margin-top: 0.75rem; text-align: center;">
+                            🔒 Thank you! Direct transfers ensure 100% of your tip reaches the developer without platform fees.
+                        </span>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM AD BLOCK -->
+        <div class="ad-slot">
+            Sponsored Links — Revenue Stream 2
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Premium Utility Tools. Local client execution only. No network interception.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
